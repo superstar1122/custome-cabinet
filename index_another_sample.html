@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Изготовление корпусной мебели — Пример UI</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0f172a;
+      --accent-2:#2563eb;
+      --glass: rgba(255,255,255,0.65);
+      --radius:14px;
+      --shadow: 0 6px 18px rgba(16,24,40,0.08);
+      --container:1200px;
+      --gap:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--accent);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Container */
+    .wrap{max-width:var(--container);margin:0 auto;padding:32px;}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.50));
+      border-bottom:1px solid rgba(15,23,42,0.04);
+      box-shadow: 0 1px 0 rgba(15,23,42,0.02);
+    }
+    .nav-inner{max-width:var(--container);margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand .logo{
+      width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#0ea5e9,#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      box-shadow: 0 6px 14px rgba(37,99,235,0.12);
+      font-size:18px;
+    }
+    .brand h1{margin:0;font-size:16px;font-weight:700}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    .cta{display:flex;gap:10px;align-items:center}
+
+    /* Hero */
+    .hero{
+      display:grid;grid-template-columns:1fr 360px;gap:28px;padding:48px 28px;align-items:center;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, #ffffff, #fbfdff);
+      border-radius:18px;padding:34px;box-shadow:var(--shadow);border:1px solid rgba(15,23,42,0.03);
+    }
+    .hero h2{font-size:34px;margin:0 0 10px 0;line-height:1.05}
+    .hero p.lead{color:var(--muted);margin:0 0 18px 0;max-width:60%}
+    .contact-strip{display:flex;gap:12px;align-items:center;margin-top:18px}
+    .phone{display:inline-flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#f1f5f9;font-weight:600}
+    .buttons{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn-primary{background:var(--accent-2);color:white;padding:10px 16px;border-radius:10px;border:none;font-weight:700;cursor:pointer;box-shadow: 0 6px 18px rgba(37,99,235,0.12)}
+    .btn-ghost{background:transparent;border:1px solid rgba(15,23,42,0.06);padding:10px 14px;border-radius:10px;color:var(--accent);font-weight:700}
+
+    .hero-meta{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(15,23,42,0.03)}
+    .meta-title{font-size:14px;color:var(--muted);margin-bottom:6px}
+    .meta-strong{font-weight:700;font-size:18px}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .feature{background:linear-gradient(180deg,#fff,#fcfdff);padding:16px;border-radius:12px;border:1px solid rgba(15,23,42,0.03);display:flex;gap:12px;align-items:flex-start;box-shadow: 0 6px 12px rgba(2,6,23,0.04)}
+    .feature svg{width:36px;height:36px;flex:0 0 36px;border-radius:10px;padding:6px;background:linear-gradient(180deg,#eef2ff,#ede9fe);color:#5b21b6}
+    .feature h4{margin:0;font-size:15px}
+    .feature p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    /* About */
+    .about{display:flex;gap:22px;align-items:center;margin-top:32px}
+    .about .text{flex:1}
+    .about .image{width:420px;height:260px;border-radius:12px;background-image:linear-gradient(135deg,#e6f3ff,#f7f9fc);display:flex;align-items:center;justify-content:center;color:#0b5cff;font-weight:700}
+
+    /* Projects */
+    .projects{margin-top:34px}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{background:var(--card);border-radius:12px;border:1px solid rgba(15,23,42,0.03);overflow:hidden;box-shadow:var(--shadow)}
+    .project .thumb{height:160px;background-size:cover;background-position:center}
+    .project .body{padding:14px}
+    .project .title{font-weight:700;margin:0 0 6px 0}
+    .project .meta{display:flex;gap:10px;color:var(--muted);font-size:13px}
+
+    /* Reviews */
+    .reviews{margin-top:34px;display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+    .review-list{display:flex;flex-direction:column;gap:12px}
+    .review{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(15,23,42,0.03);box-shadow: 0 6px 12px rgba(2,6,23,0.03)}
+    .review .meta{display:flex;align-items:center;gap:12px}
+    .avatar{width:44px;height:44px;border-radius:9999px;background:linear-gradient(135deg,#ffd6a5,#ff7eb6);display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+
+    /* Metrics */
+    .metrics{display:flex;gap:18px;margin-top:22px}
+    .metric{flex:1;background:linear-gradient(180deg,#fff,#fbfdff);padding:18px;border-radius:12px;border:1px solid rgba(15,23,42,0.03);text-align:center}
+    .metric .num{font-size:22px;font-weight:800}
+    .metric .label{color:var(--muted);margin-top:6px}
+
+    /* Contact */
+    .contact{margin-top:28px;background:linear-gradient(180deg,#ffffff,#fcfeff);padding:20px;border-radius:12px;display:flex;gap:18px;align-items:center;box-shadow: var(--shadow);border:1px solid rgba(15,23,42,0.03)}
+    .contact form{flex:1;display:grid;gap:10px}
+    .field{display:flex;flex-direction:column}
+    label{font-weight:600;font-size:13px;margin-bottom:6px}
+    input[type="text"], input[type="tel"], textarea{
+      padding:10px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);outline:none;font-size:14px;background:transparent
+    }
+    .small-note{font-size:13px;color:var(--muted)}
+    .checkbox-row{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:36px;padding:22px 28px;border-top:1px solid rgba(15,23,42,0.04);background:linear-gradient(180deg,#ffffff,#fbfdff)}
+    .footer-inner{max-width:var(--container);margin:0 auto;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:0 28px}
+    .footer-inner a{color:var(--muted);text-decoration:none;font-size:14px}
+
+    /* Responsive */
+    @media (max-width:1024px){
+      .hero{grid-template-columns:1fr 320px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .reviews{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      .wrap{padding:18px}
+      .nav-inner{padding:10px 18px}
+      nav ul{display:none}
+      .hero{grid-template-columns:1fr; padding:20px}
+      .hero p.lead{max-width:100%}
+      .about{flex-direction:column}
+      .projects-grid{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+      .brand h1{font-size:14px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner" role="navigation" aria-label="Главная навигация">
+      <div class="brand">
+        <div class="logo">МФ</div>
+        <div>
+          <h1>Название сайта</h1>
+          <div style="font-size:12px;color:var(--muted)">Изготовление корпусной мебели</div>
+        </div>
+      </div>
+
+      <nav aria-label="Основные разделы">
+        <ul>
+          <li><a href="#">Главная</a></li>
+          <li><a href="#">Каталог</a></li>
+          <li><a href="#">Новости</a></li>
+          <li><a href="#">Отзывы</a></li>
+          <li><a href="#">Контакты</a></li>
+          <li><a href="#" style="color:var(--accent-2);font-weight:700">Регистрация</a></li>
+        </ul>
+      </nav>
+
+      <div class="cta">
+        <a class="phone" href="tel:+74951234567" aria-label="Позвонить">
+          <!-- phone svg -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden><path d="M21 16.5v3a2 2 0 0 1-2.2 2c-9.6-.8-17.2-8.4-18-18A2 2 0 0 1 6.5 1h3a1 1 0 0 1 1 .84c.2 1.4.7 3 .7 3a1 1 0 0 1-.27.96L9.5 8.9a13 13 0 0 0 6.6 6.6l1.1-1.3a1 1 0 0 1 .96-.27s1.6.5 3 .7A1 1 0 0 1 21 16.5z" fill="#0b5cff"/></svg>
+          +7 (495) 123-45-67
+        </a>
+        <button class="btn-primary">Заказать звонок</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" role="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-card">
+        <h2 id="hero-heading">Изготовление корпусной мебели<br><span style="color:var(--accent-2)">под ключ — от эконом до премиум</span></h2>
+        <p class="lead">Мы производим мебель по индивидуальным проектам: кухня, шкафы-купе, гардеробы и встроенные решения. Работаем быстро, аккуратно и с гарантией.</p>
+
+        <div class="contact-strip" aria-hidden>
+          <div style="display:flex;flex-direction:column">
+            <span style="font-size:13px;color:var(--muted)">Быстрая оценка по телефону</span>
+            <strong style="font-size:18px">+7 (495) 123-45-67</strong>
+          </div>
+          <div style="display:flex;align-items:center;padding-left:10px;border-left:1px solid rgba(15,23,42,0.04)">
+            <small style="color:var(--muted)">Адрес:</small>
+            <div style="margin-left:8px;font-weight:600">Москва, ул. Примерная, 14</div>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button class="btn-primary">Заказать расчет</button>
+          <button class="btn-ghost">Портфолио работ</button>
+        </div>
+
+        <div class="features" aria-label="Преимущества компании" style="margin-top:22px">
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden><path d="M12 2l3 6 6 .5-4.5 3.8L19 20l-7-4-7 4 1.5-7.7L3 8.5 9 8 12 2z" fill="#7c3aed"/></svg>
+            <div>
+              <h4>Премиальное качество</h4>
+              <p>Только проверенные материалы и фурнитура.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden><path d="M5 3h14v4H5zM5 9h14v12H5z" fill="#7c3aed"/></svg>
+            <div>
+              <h4>Фиксированные сроки</h4>
+              <p>Соблюдаем сроки — заключаем официальный договор.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden><path d="M12 2a5 5 0 015 5v2h-2V7a3 3 0 10-6 0v2H7V7a5 5 0 015-5z" fill="#7c3aed"/></svg>
+            <div>
+              <h4>Бесплатная установка</h4>
+              <p>Профессиональная сборка и вывоз упаковки.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-meta" aria-labelledby="meta-heading">
+        <div id="meta-heading" class="meta-title">Сделаем мебель под ваш проект</div>
+        <div class="meta-strong">Быстро. Надёжно. Аккуратно.</div>
+
+        <div style="margin-top:14px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+            <div style="width:46px;height:46px;border-radius:10px;background:linear-gradient(180deg,#e6f0ff,#eef6ff);display:flex;align-items:center;justify-content:center">🏷️</div>
+            <div>
+              <div style="font-weight:700">От 25 000 ₽</div>
+              <div style="font-size:13px;color:var(--muted)">Кухни, шкафы, прихожие</div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:46px;height:46px;border-radius:10px;background:linear-gradient(180deg,#fff0f6,#fff1f2);display:flex;align-items:center;justify-content:center">🚚</div>
+            <div>
+              <div style="font-weight:700">Бесплатная доставка</div>
+              <div style="font-size:13px;color:var(--muted)">При заказе от 50 000 ₽</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <button class="btn-primary" style="width:100%">Оставить заявку</button>
+          <div style="margin-top:8px;text-align:center;font-size:13px;color:var(--muted)">Или позвоните: <strong>+7 (495) 123-45-67</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" aria-labelledby="about-heading">
+      <div class="text">
+        <h3 id="about-heading" style="margin:0;font-size:20px">О нас</h3>
+        <p style="color:var(--muted);margin-top:8px">
+          Компания занимается изготовлением корпусной мебели на заказ более 10 лет. Полный цикл: замер -> дизайн -> производство -> доставка -> установка.
+          Мы используем экологичные материалы и сертифицированную фурнитуру.
+        </p>
+        <ul style="margin-top:12px;color:var(--muted)">
+          <li>Гарантия 2 года</li>
+          <li>Индивидуальные решения</li>
+          <li>Производство в срок</li>
+        </ul>
+      </div>
+
+      <div class="image" aria-hidden>
+        <!-- Replace with actual image -->
+        <div style="text-align:center">
+          <div style="font-size:14px;color:var(--muted)">Превью проекта</div>
+          <div style="width:320px;height:180px;background-image:linear-gradient(135deg,#eaf2ff,#fffefe);border-radius:10px;margin-top:12px;display:flex;align-items:center;justify-content:center;color:#0b5cff;font-weight:700">
+            Фото проекта
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects" aria-labelledby="projects-heading">
+      <h3 id="projects-heading" style="margin:0;font-size:20px">Наши работы</h3>
+      <div style="color:var(--muted);margin-top:8px">Примеры выполненных заказов — фотографии и краткие данные.</div>
+
+      <div class="projects-grid" style="margin-top:14px">
+        <!-- Project 1 -->
+        <article class="project">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=60')"></div>
+          <div class="body">
+            <div class="title">Проект № 001 — Кухня под заказ</div>
+            <div class="meta"><span>Стоимость: 86 000 ₽</span> <span>•</span> <span>Срок: 14 дней</span></div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=60')"></div>
+          <div class="body">
+            <div class="title">Проект № 015 — Шкаф-купе</div>
+            <div class="meta"><span>Стоимость: 34 500 ₽</span> <span>•</span> <span>Срок: 7 дней</span></div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project">
+          <div class="thumb" style="background-image:url('https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=1200&q=60')"></div>
+          <div class="body">
+            <div class="title">Проект № 082 — Встроенный гардероб</div>
+            <div class="meta"><span>Стоимость: 48 000 ₽</span> <span>•</span> <span>Срок: 10 дней</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reviews & Metrics -->
+    <section class="reviews" aria-labelledby="reviews-heading">
+      <div>
+        <h3 id="reviews-heading" style="margin:0;font-size:20px">Отзывы клиентов</h3>
+        <div style="color:var(--muted);margin-top:8px">Нам доверяют — реальные отзывы покупателей.</div>
+
+        <div class="review-list" style="margin-top:12px">
+          <div class="review">
+            <div class="meta">
+              <div class="avatar">АВ</div>
+              <div>
+                <div style="font-weight:700">Александр</div>
+                <div style="font-size:13px;color:var(--muted)">Кухня под ключ — всё сделали аккуратно</div>
+              </div>
+            </div>
+            <p style="margin-top:10px;color:var(--muted)">Быстро согласовали дизайн, сроки соблюдены. Установка прошла без проблем — рекомендую.</p>
+          </div>
+
+          <div class="review">
+            <div class="meta">
+              <div class="avatar">ЕК</div>
+              <div>
+                <div style="font-weight:700">Екатерина</div>
+                <div style="font-size:13px;color:var(--muted)">Отличная работа</div>
+              </div>
+            </div>
+            <p style="margin-top:10px;color:var(--muted)">Качественные материалы, аккуратная сборка. Мебель служит уже год — нареканий нет.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside aria-label="Показатели компании">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:linear-gradient(180deg,#fff,#fcfeff);padding:14px;border-radius:12px;border:1px solid rgba(15,23,42,0.03);box-shadow:var(--shadow)">
+            <div style="font-size:14px;color:var(--muted)">Довольных клиентов</div>
+            <div style="font-weight:800;font-size:24px;margin-top:6px">250K+</div>
+          </div>
+
+          <div style="background:linear-gradient(180deg,#fff,#fcfeff);padding:14px;border-radius:12px;border:1px solid rgba(15,23,42,0.03);box-shadow:var(--shadow)">
+            <div style="font-size:14px;color:var(--muted)">Проектов</div>
+            <div style="font-weight:800;font-size:24px;margin-top:6px">12K+</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" aria-labelledby="contact-heading" style="margin-top:28px;">
+      <div style="font-size:16px;font-weight:700">Онлайн заявка</div>
+      <form onsubmit="event.preventDefault(); alert('Спасибо — заявка отправлена');" style="margin-left:6px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div style="flex:1;min-width:180px;" class="field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" placeholder="Ваше имя" required>
+          </div>
+
+          <div style="flex:1;min-width:180px;" class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:8px">
+          <label for="message">Комментарий (опц.)</label>
+          <textarea id="message" name="message" rows="3" placeholder="Краткое описание задачи"></textarea>
+        </div>
+
+        <div class="checkbox-row" style="margin-top:8px">
+          <input id="agree" type="checkbox" required>
+          <label for="agree">Согласен(на) на обработку персональных данных</label>
+        </div>
+
+        <div style="margin-top:10px">
+          <button class="btn-primary" type="submit">Отправить заявку</button>
+          <span style="margin-left:10px;color:var(--muted);font-size:13px">Или позвоните: <strong>+7 (495) 123-45-67</strong></span>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner" role="contentinfo">
+      <div>© <span id="year"></span> Название сайта. Все права защищены.</div>
+      <div style="display:flex;gap:14px;align-items:center">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Условия</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
